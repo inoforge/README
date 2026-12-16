@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A collection containing a sensor dashboard, an ESP32 sketch, and a browser calculator."
+    />
+    <meta name="theme-color" content="#162832" />
+    <title>Damash Lab | Inolex</title>
+    <link rel="stylesheet" href="showcase.css" />
+    <script defer src="project.js"></script>
+    <script defer src="showcase.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="shell site-header">
+      <span class="brand"
+        ><span class="brand-icon" aria-hidden="true">I</span>Inolex Technologies
+        Company Limited</span
+      >
+      <nav aria-label="Project">
+        <a href="#architecture">Architecture</a>
+        <a href="#features">Features</a>
+        <a class="source" href="https://github.com/inoforge/README"
+          >Source code <span aria-hidden="true">→</span></a
+        >
+      </nav>
+    </header>
+    <main id="main" class="shell">
+      <div class="project-intro">
+        <h1>Damash Lab</h1>
+        <p>
+          A collection containing a sensor dashboard, an ESP32 sketch, and a
+          browser calculator.
+        </p>
+      </div>
+      <section class="explorer" aria-label="Sensors and calculator showcase">
+        <div class="viewport">
+          <p class="viewport-label">
+            <span aria-hidden="true"></span>Sensors and calculator · 360°
+          </p>
+          <canvas
+            tabindex="0"
+            role="img"
+            aria-label="Interactive model of Sensors and calculator. Use the arrow keys to rotate, plus and minus to zoom, and Home to reset."
+          ></canvas>
+          <button
+            class="marker"
+            data-feature="0"
+            aria-label="Sensor intake"
+            aria-pressed="false"
+            hidden
+          >
+            01</button
+          ><button
+            class="marker"
+            data-feature="1"
+            aria-label="Threshold alerts"
+            aria-pressed="false"
+            hidden
+          >
+            02</button
+          ><button
+            class="marker"
+            data-feature="2"
+            aria-label="Calculator"
+            aria-pressed="false"
+            hidden
+          >
+            03
+          </button>
+          <div class="controls" role="group" aria-label="Camera controls">
+            <button data-view="left" aria-label="Rotate left">←</button>
+            <button data-view="right" aria-label="Rotate right">→</button>
+            <button data-view="out" aria-label="Zoom out">−</button>
+            <button data-view="in" aria-label="Zoom in">+</button>
+            <button data-view="orbit" aria-pressed="false">Auto-orbit</button>
+            <button data-view="reset">Reset view</button>
+          </div>
+          <p class="stage-note" hidden>
+            The 3D view is unavailable in this browser. The feature labels
+            remain available.
+          </p>
+          <noscript
+            ><p class="stage-note">
+              Enable JavaScript to rotate the model. The project details are
+              below.
+            </p></noscript
+          >
+        </div>
+        <aside class="stage-panel">
+          <div id="selected-feature" aria-live="polite" aria-atomic="true">
+            <span class="caption">Explore the model</span>
+            <h2 id="active-title">Sensor intake</h2>
+            <p id="active-copy">
+              Accept temperature, humidity, and soil moisture readings from a
+              configured device.
+            </p>
+          </div>
+          <div class="hotspot-list" role="group" aria-label="Feature hotspots">
+            <button
+              data-feature="0"
+              aria-pressed="false"
+              aria-controls="selected-feature"
+            >
+              <span>01</span>Sensor intake</button
+            ><button
+              data-feature="1"
+              aria-pressed="false"
+              aria-controls="selected-feature"
+            >
+              <span>02</span>Threshold alerts</button
+            ><button
+              data-feature="2"
+              aria-pressed="false"
+              aria-controls="selected-feature"
+            >
+              <span>03</span>Calculator
+            </button>
+          </div>
+        </aside>
+      </section>
+      <div class="section-pair">
+        <section class="section">
+          <h2>Problem statement</h2>
+          <p>
+            The prototypes provide a small path from device readings to
+            dashboard alerts and a separate example of browser-side
+            calculations.
+          </p>
+        </section>
+        <section class="section" id="architecture">
+          <h2>Architecture &amp; stack</h2>
+          <p>
+            FastAPI serves a SQLite-backed dashboard. An ESP32 sketch reads a
+            DHT22 and an analog soil sensor and posts readings. The calculator
+            is a standalone HTML and JavaScript page.
+          </p>
+          <ul class="tech-list">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>SQLite</li>
+            <li>ESP32</li>
+            <li>Arduino C++</li>
+            <li>JavaScript</li>
+          </ul>
+        </section>
+      </div>
+      <section class="section" id="features">
+        <h2>Key features</h2>
+        <ul class="feature-list">
+          <li>
+            <h3>Sensor intake</h3>
+            <p>
+              Accept temperature, humidity, and soil moisture readings from a
+              configured device.
+            </p>
+          </li>
+          <li>
+            <h3>Threshold alerts</h3>
+            <p>
+              Classify readings against configurable alert rules and show recent
+              results.
+            </p>
+          </li>
+          <li>
+            <h3>Calculator</h3>
+            <p>
+              Run basic arithmetic, decimal input, sign changes, and reset
+              entirely in the browser.
+            </p>
+          </li>
+        </ul>
+        <p><a class="footer-link" href="calculator/">Open the calculator</a></p>
+      </section>
+    </main>
+    <footer class="shell">
+      <span>Inolex Technologies Company Limited</span>
+      <a class="footer-link" href="https://github.com/inoforge/README"
+        >View the repository →</a
+      >
+    </footer>
+  </body>
+</html>
